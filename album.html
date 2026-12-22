@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>跑团相册 · 徐茂先的 GitHub Pages</title>
+<title>跑团相册 · 封面故事</title>
 <style>
   :root { --main: #0b6e4f; --main-2: #14967f; --accent: #f4a261; --bg: #f7f5f0; --card: #ffffff; --text: #22302b; --muted: #6b7a74; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
 
   /* 顶部 */
   .hero { position: relative; background: linear-gradient(135deg, #0b6e4f, #14967f); color: #fff; padding: 46px 20px 38px; text-align: center; overflow: hidden; }
@@ -19,71 +19,101 @@
   .back:hover { background: rgba(255,255,255,.28); }
   .count-badge { position: absolute; right: 16px; top: 16px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 13px; backdrop-filter: blur(4px); }
 
-  /* 主体 */
   main { max-width: 1080px; margin: 0 auto; padding: 26px 16px 56px; }
 
+  /* 栏目标题 */
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--main); margin: 30px 0 16px; letter-spacing: 1px; }
+  .sec-title::before { content: ""; width: 5px; height: 20px; border-radius: 3px; background: var(--accent); }
+  .sec-title small { font-size: 13px; color: var(--muted); font-weight: normal; letter-spacing: 0; margin-left: 4px; }
+
+  /* ===== 封面故事 ===== */
+  .cover { display: grid; grid-template-columns: 1.05fr 1fr; background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: 0 8px 28px rgba(8,50,36,.12); margin-top: 6px; }
+  .cover .pic { position: relative; min-height: 340px; cursor: zoom-in; overflow: hidden; background: #dfe8e4; }
+  .cover .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .cover .pic:hover img { transform: scale(1.05); }
+  .cover .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,20,16,.35), rgba(6,20,16,0) 45%); pointer-events: none; }
+  .cover .badge { position: absolute; left: 18px; top: 18px; z-index: 2; background: var(--accent); color: #fff; font-size: 12px; letter-spacing: 2px; padding: 5px 14px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .cover .zoom { position: absolute; right: 16px; bottom: 16px; z-index: 2; color: #fff; font-size: 12px; background: rgba(0,0,0,.42); padding: 5px 12px; border-radius: 999px; backdrop-filter: blur(4px); }
+  .cover .body { padding: 28px 30px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .cover .kicker { color: var(--accent); font-weight: 700; font-size: 12.5px; letter-spacing: 3px; }
+  .cover h2 { font-size: 26px; margin: 8px 0 6px; letter-spacing: 1px; line-height: 1.35; }
+  .cover .deck { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+  .cover p { font-size: 14.5px; line-height: 1.95; color: #33443d; margin: 0 0 10px; text-indent: 2em; text-align: justify; }
+  .cover .meta { font-size: 12.5px; color: var(--muted); margin-top: 12px; padding-top: 12px; border-top: 1px dashed #dbe6e1; letter-spacing: .5px; }
+
   /* 分类筛选 */
-  .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
   .filters button { font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid #d9e4df; background: #fff; color: var(--muted); cursor: pointer; transition: all .2s; }
   .filters button:hover { border-color: var(--main-2); color: var(--main); }
   .filters button.on { background: var(--main); border-color: var(--main); color: #fff; box-shadow: 0 4px 12px rgba(11,110,79,.25); }
 
-  /* 相册网格 */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-  .tile { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: #dfe8e4; box-shadow: 0 2px 10px rgba(0,0,0,.07); opacity: 0; transform: translateY(14px) scale(.98); animation: pop .5s forwards; }
+  /* ===== 照片故事卡片（文字在前，照片在后）===== */
+  .masonry { column-count: 3; column-gap: 16px; }
+  .shot { display: inline-block; width: 100%; break-inside: avoid; background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06); margin-bottom: 16px; opacity: 0; transform: translateY(14px); animation: pop .5s forwards; }
   @keyframes pop { to { opacity: 1; transform: none; } }
-  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .tile:hover img { transform: scale(1.07); }
-  .tile .cap { position: absolute; inset: auto 0 0 0; padding: 38px 14px 12px; background: linear-gradient(to top, rgba(6,20,16,.82), rgba(6,20,16,0)); color: #fff; pointer-events: none; }
-  .tile .cap .tag { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: #fff; margin-bottom: 6px; }
-  .tile .cap h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: .5px; }
-  .tile .zoom { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,.35); color: #fff; display: grid; place-items: center; font-size: 15px; opacity: 0; transition: opacity .25s; pointer-events: none; }
-  .tile:hover .zoom { opacity: 1; }
-  .tile.hide { display: none; }
+  .shot .text { padding: 15px 16px 12px; }
+  .shot .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+  .shot .tag { background: #e8f3ef; color: var(--main); border-radius: 999px; padding: 2px 10px; font-size: 12px; letter-spacing: .5px; }
+  .shot h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: .5px; }
+  .shot p { margin: 0; font-size: 13.5px; line-height: 1.85; color: #4a5b54; text-indent: 2em; text-align: justify; }
+  .shot .pic { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; background: #dfe8e4; }
+  .shot .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .shot .pic:hover img { transform: scale(1.07); }
+  .shot .pic .zoom { position: absolute; right: 10px; top: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,.38); color: #fff; display: grid; place-items: center; font-size: 15px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .shot .pic:hover .zoom { opacity: 1; }
 
   .empty { display: none; text-align: center; color: var(--muted); padding: 40px 0; font-size: 15px; }
-  .note { margin-top: 26px; background: #fff; border-radius: 14px; padding: 16px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.05); font-size: 13.5px; color: var(--muted); line-height: 1.9; }
+  .note { margin-top: 22px; background: #fff; border-radius: 14px; padding: 16px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.05); font-size: 13.5px; color: var(--muted); line-height: 1.9; }
   .note b { color: var(--main); font-weight: 600; }
   .note code { background: #eef4f1; color: var(--main); padding: 1px 6px; border-radius: 5px; }
 
   footer { text-align: center; color: var(--muted); font-size: 13px; padding-bottom: 30px; }
 
-  /* 灯箱 */
-  .lb { position: fixed; inset: 0; z-index: 99; background: rgba(7,13,11,.93); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  /* ===== 灯箱：故事在前，大图在后 ===== */
+  .lb { position: fixed; inset: 0; z-index: 99; background: rgba(7,13,11,.94); backdrop-filter: blur(6px); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .25s; padding: 20px 0; }
   .lb.on { opacity: 1; pointer-events: auto; }
-  .lb .stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; padding: 0 74px; }
-  .lb img { max-width: min(92vw, 980px); max-height: 70vh; border-radius: 12px; box-shadow: 0 24px 70px rgba(0,0,0,.6); transform: scale(.96); transition: transform .3s; background: #12201c; }
+  .lb .topstory { width: min(92vw, 820px); color: #fff; margin-bottom: 14px; flex: 0 0 auto; }
+  .lb .topstory .meta { font-size: 12.5px; color: #b7cdc6; letter-spacing: 1px; margin-bottom: 5px; }
+  .lb .topstory .chip { display: inline-block; background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 10px; margin-right: 8px; font-size: 12px; }
+  .lb .topstory h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: 1px; }
+  .lb .topstory p { margin: 0; font-size: 14px; color: #d3e2dd; line-height: 1.8; text-indent: 2em; text-align: justify; }
+  .lb .stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; padding: 0 74px; flex: 0 1 auto; min-height: 0; }
+  .lb img { max-width: min(92vw, 900px); max-height: 50vh; border-radius: 12px; box-shadow: 0 24px 70px rgba(0,0,0,.6); transform: scale(.97); transition: transform .3s; background: #12201c; }
   .lb.on img { transform: scale(1); }
-  .lb .info { margin-top: 18px; text-align: center; color: #fff; padding: 0 24px; max-width: 760px; }
-  .lb .info .meta { font-size: 13px; color: #b7cdc6; letter-spacing: 1px; margin-bottom: 6px; }
-  .lb .info .meta .chip { display: inline-block; background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 10px; margin-right: 8px; font-size: 12px; }
-  .lb .info h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: 1px; }
-  .lb .info p { margin: 0; font-size: 14px; color: #c9dbd5; line-height: 1.7; }
-  .lb .btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; cursor: pointer; display: grid; place-items: center; transition: background .2s, transform .2s; }
+  .lb .btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
   .lb .btn:hover { background: rgba(255,255,255,.3); }
   .lb .prev { left: 14px; }
   .lb .next { right: 14px; }
-  .lb .close { position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 22px; cursor: pointer; transition: background .2s; }
+  .lb .close { position: absolute; top: 16px; right: 18px; z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 22px; cursor: pointer; transition: background .2s; }
   .lb .close:hover { background: rgba(255,255,255,.3); }
-  .lb .counter { position: absolute; top: 26px; left: 24px; color: #cfe0da; font-size: 14px; letter-spacing: 2px; }
-  .lb .hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #7f9a92; font-size: 12px; }
+  .lb .counter { position: absolute; top: 24px; left: 24px; color: #cfe0da; font-size: 14px; letter-spacing: 2px; }
+  .lb .hint { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; color: #7f9a92; font-size: 12px; }
 
+  @media (max-width: 960px) {
+    .masonry { column-count: 2; }
+    .cover { grid-template-columns: 1fr; }
+    .cover .pic { min-height: 0; aspect-ratio: 16 / 10; }
+    .cover .body { padding: 22px 22px 20px; }
+    .cover h2 { font-size: 22px; }
+  }
   @media (max-width: 640px) {
     .hero { padding: 54px 16px 30px; }
     .hero h1 { font-size: 23px; }
     .back { top: 12px; left: 12px; padding: 6px 12px; font-size: 13px; }
     .count-badge { top: 12px; right: 12px; padding: 6px 12px; font-size: 12px; }
-    .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .tile { border-radius: 11px; }
-    .tile .cap { padding: 30px 10px 8px; }
-    .tile .cap h3 { font-size: 14px; }
+    .masonry { column-count: 1; }
+    .lb { padding: 40px 0 14px; justify-content: flex-start; }
+    .lb .topstory { width: 92vw; margin-bottom: 10px; }
+    .lb .topstory h3 { font-size: 17px; }
+    .lb .topstory p { font-size: 13px; line-height: 1.7; }
     .lb .stage { padding: 0 12px; }
-    .lb img { max-height: 62vh; }
-    .lb .btn { top: auto; bottom: 18px; transform: none; }
-    .lb .prev { left: 22%; }
-    .lb .next { right: 22%; }
-    .lb .info { margin-top: 10px; }
+    .lb img { max-height: 44vh; }
+    .lb .btn { top: auto; bottom: 14px; transform: none; width: 44px; height: 44px; }
+    .lb .prev { left: 20%; }
+    .lb .next { right: 20%; }
     .lb .hint { display: none; }
+    .lb .counter { top: 14px; left: 16px; font-size: 13px; }
+    .lb .close { top: 10px; right: 12px; width: 38px; height: 38px; font-size: 20px; }
   }
 </style>
 </head>
@@ -92,19 +122,24 @@
 <header class="hero">
   <a class="back" href="index.html">← 首页</a>
   <span class="count-badge" id="totalBadge">共 8 张</span>
-  <h1>📷 跑团相册</h1>
-  <p>一路跑过的风景与瞬间 · 点开可看大图</p>
+  <h1>📷 跑团相册 · 封面故事</h1>
+  <p>每张照片背后都有一段路 · 点开看大图和故事</p>
 </header>
 
 <main>
+  <h2 class="sec-title">本期封面故事 <small>Cover Story</small></h2>
+  <article class="cover" id="cover"></article>
+
+  <h2 class="sec-title">照片故事 <small>每张照片前面，都写了一段当时的心里话</small></h2>
   <div class="filters" id="filters"></div>
-  <div class="grid" id="grid"></div>
+  <div class="masonry" id="grid"></div>
   <div class="empty" id="empty">这个分类下还没有照片</div>
 
   <div class="note">
-    <b>小提示：</b>现在这些是示例封面（本地生成的示意图，专门用来看排版效果）。
-    换成自己的照片很简单：把照片放进 <code>photos/</code> 文件夹，再改 <code>album.html</code> 最下面
-    <code>PHOTOS</code> 清单里的文件名和标题即可；建议照片宽度压到 1600 像素以内，加载更快。
+    <b>小提示：</b>现在这些是示例封面（本地生成的示意图，专门用来看效果和排版）。
+    换成自己的照片和故事很简单：把照片放进 <code>photos/</code> 文件夹，再改 <code>album.html</code> 下方
+    <code>PHOTOS</code> 清单里的文件名、标题、<code>story</code>（故事那段文字）；顶部封面故事在 <code>COVER</code> 里改。
+    建议照片宽度压到 1600 像素以内，加载更快。
   </div>
 </main>
 
@@ -114,41 +149,86 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true">
   <span class="counter" id="lbCounter">1 / 8</span>
   <button class="close" id="lbClose" aria-label="关闭">✕</button>
+  <div class="topstory">
+    <div class="meta"><span class="chip" id="lbTag"></span><span id="lbDate"></span></div>
+    <h3 id="lbTitle"></h3>
+    <p id="lbDesc"></p>
+  </div>
   <div class="stage">
     <button class="btn prev" id="lbPrev" aria-label="上一张">‹</button>
     <img id="lbImg" alt="">
     <button class="btn next" id="lbNext" aria-label="下一张">›</button>
   </div>
-  <div class="info">
-    <div class="meta"><span class="chip" id="lbTag"></span><span id="lbDate"></span></div>
-    <h3 id="lbTitle"></h3>
-    <p id="lbDesc"></p>
-  </div>
   <div class="hint">← → 切换 · Esc 关闭 · 手机左右滑动切换</div>
 </div>
 
 <script>
-/* ====== 相册清单：换照片就改这里 ====== */
+/* ====== 相册清单：换照片、改故事就改这里 ====== */
 const PHOTOS = [
-  { src: "photos/01-lake.svg",       title: "湖边晨跑",   cat: "晨跑", date: "2026-12-20", desc: "天刚亮，湖面起了一层薄雾，沿着湖边跑了 6 公里。" },
-  { src: "photos/02-forest.svg",     title: "林间小径",   cat: "晨跑", date: "2026-12-18", desc: "树荫底下凉快，空气好得舍不得跑快。" },
-  { src: "photos/03-city-night.svg", title: "城市夜跑",   cat: "夜跑", date: "2026-12-15", desc: "下班后的路灯与晚风，跑完一身轻松。" },
-  { src: "photos/04-mountain-trail.svg", title: "山路拉练", cat: "拉练", date: "2026-12-13", desc: "坡一个接一个，走走跑跑也到了山顶。" },
-  { src: "photos/05-summit.svg",     title: "山顶合影",   cat: "拉练", date: "2026-12-13", desc: "登顶那一刻，云在脚下，风在耳边。" },
-  { src: "photos/06-marathon-start.svg", title: "马拉松起跑", cat: "比赛", date: "2026-12-06", desc: "发令枪响前的一分钟，心跳比脚步还快。" },
-  { src: "photos/07-finish.svg",     title: "冲线时刻",   cat: "比赛", date: "2026-12-06", desc: "张开手冲过终点线，一切都值了。" },
-  { src: "photos/08-medal.svg",      title: "奖牌特写",   cat: "比赛", date: "2026-12-06", desc: "晒奖牌不是炫耀，是给自己的一个交代。" }
+  { src: "photos/01-lake.svg",       title: "湖边晨跑",   cat: "晨跑", date: "2026-12-20",
+    story: "冬天的清晨六点，湖边还笼着一层薄雾，呼出的白气一团一团。跑过木栈道的时候，太阳刚好从对岸升起来，把湖面照成一片碎金。那天跑了 6 公里，配速不快，但心里特别安静——很多想不通的事，跑着跑着就通了。" },
+  { src: "photos/02-forest.svg",     title: "林间小径",   cat: "晨跑", date: "2026-12-18",
+    story: "周末的拉练选了一条没跑过的林间小路。树荫把太阳切成一块一块，风从松针间穿过来，带着松脂的香味。路窄，大家就排成一列，前面的人喊一声石头，后面的人应一声，20 公里不知不觉就跑完了。" },
+  { src: "photos/03-city-night.svg", title: "城市夜跑",   cat: "夜跑", date: "2026-12-15",
+    story: "下班后换上跑鞋，沿着河边的灯带跑一圈。白天的忙乱、群里的消息，都在第一公里之后慢慢退到身后。路灯把影子拉长又缩短，跑完在桥头站一会儿，吹吹风，觉得这一天总算还给了自己。" },
+  { src: "photos/04-mountain-trail.svg", title: "山路拉练", cat: "拉练", date: "2026-12-13",
+    story: "这段坡是真陡，跑两步就得走三步，心率表一直在报警。有个队友在前面数数，一数到一百就换人领跑，就这么一百一百地数到了垭口。回头看，刚才以为上不来的路，已经在脚下了。" },
+  { src: "photos/05-summit.svg",     title: "山顶合影",   cat: "拉练", date: "2026-12-13",
+    story: "登顶的时候云刚好散开，远处的山一层叠着一层。大家把队旗展开拍了张合影，有人举着水壶当奖杯，有人累得直接坐在石头上。照片里每个人都笑得很傻，但那是真的开心。" },
+  { src: "photos/06-marathon-start.svg", title: "马拉松起跑", cat: "比赛", date: "2026-12-06",
+    story: "发令枪响前的一分钟，几万人挤在起跑区，谁也没说话，只听得见自己的呼吸和鞋底轻轻敲地的声音。倒计时一响，人群像潮水一样往前涌——那一刻你会觉得，之前所有的早起和加练，都是为了这一下。" },
+  { src: "photos/07-finish.svg",     title: "冲线时刻",   cat: "比赛", date: "2026-12-06",
+    story: "最后 200 米，腿已经不是自己的了，但看到终点门那一刻还是咬着牙加快了步频。张开手冲过终点线，计时器停在 3 小时 58 分——破四了。志愿者把奖牌挂到我脖子上的时候，鼻子突然有点酸。" },
+  { src: "photos/08-medal.svg",      title: "奖牌特写",   cat: "比赛", date: "2026-12-06",
+    story: "回家把奖牌放在桌上，灯光下看了一会儿。它不值多少钱，但上面刻着日期和距离，那是我一步一步、一个清晨一个清晨换来的。下一场，还跑。" }
 ];
+
+/* ====== 封面故事（顶部那篇大文章）====== */
+const COVER = {
+  src: "photos/07-finish.svg",
+  kicker: "COVER STORY · 本期封面",
+  title: "破四的那一天",
+  deck: "—— 记 2026 年 12 月的那场马拉松",
+  paragraphs: [
+    "比赛前一晚没怎么睡好，凌晨四点就醒了，反复检查号码布、能量胶和鞋带。出门时天还黑着，街上已经有零星穿着跑鞋的人，大家互相看一眼，就都懂了。",
+    "35 公里之后是最难的一段，小腿发紧，脑子里全是放弃的念头。是一起训练了半年的队友一直在旁边说话，把每一公里拆成「跑到下一个路口」。最后 200 米，我张开手冲过终点线，计时器停在 3:58。",
+    "这块奖牌现在挂在我书桌前。它不耀眼，但每次抬头看见它，我都会想起那句话：所谓坚持，不过是把一件小事，重复做很多很多遍。"
+  ],
+  meta: "文 / 图：徐茂先　·　2026 年 12 月　·　跑团相册第 1 期"
+};
 
 /* ====== 下面是页面逻辑，一般不用动 ====== */
 const grid = document.getElementById("grid");
 const filtersEl = document.getElementById("filters");
 const emptyEl = document.getElementById("empty");
 const totalBadge = document.getElementById("totalBadge");
+const coverEl = document.getElementById("cover");
+
+/* 渲染封面故事 */
+(function renderCover() {
+  coverEl.innerHTML = `
+    <div class="pic" id="coverPic">
+      <span class="badge">本期封面</span>
+      <img src="${COVER.src}" alt="${COVER.title}">
+      <span class="zoom">点击看大图 ⤢</span>
+    </div>
+    <div class="body">
+      <div class="kicker">${COVER.kicker}</div>
+      <h2>${COVER.title}</h2>
+      <div class="deck">${COVER.deck}</div>
+      ${COVER.paragraphs.map(t => `<p>${t}</p>`).join("")}
+      <div class="meta">${COVER.meta}</div>
+    </div>`;
+  document.getElementById("coverPic").onclick = () => {
+    const ci = PHOTOS.findIndex(p => p.src === COVER.src);
+    openLightbox(PHOTOS, ci < 0 ? 0 : ci);
+  };
+})();
 
 const cats = ["全部", ...new Set(PHOTOS.map(p => p.cat))];
 let currentCat = "全部";
 let visible = [];
+let currentList = PHOTOS;
 
 /* 分类按钮 */
 cats.forEach(c => {
@@ -159,21 +239,27 @@ cats.forEach(c => {
   filtersEl.appendChild(b);
 });
 
-/* 渲染网格 */
+/* 渲染照片故事卡片：文字在前，照片在后 */
 function render() {
   grid.innerHTML = "";
   visible = PHOTOS.filter(p => currentCat === "全部" || p.cat === currentCat);
   totalBadge.textContent = currentCat === "全部" ? `共 ${PHOTOS.length} 张` : `${currentCat} · ${visible.length} 张`;
   emptyEl.style.display = visible.length ? "none" : "block";
   visible.forEach((p, i) => {
-    const a = document.createElement("div");
-    a.className = "tile";
-    a.style.animationDelay = Math.min(i * 55, 440) + "ms";
+    const a = document.createElement("article");
+    a.className = "shot";
+    a.style.animationDelay = Math.min(i * 60, 420) + "ms";
     a.innerHTML = `
-      <img src="${p.src}" alt="${p.title}" loading="lazy">
-      <span class="zoom">⤢</span>
-      <div class="cap"><span class="tag">${p.cat}</span><h3>${p.title}</h3></div>`;
-    a.onclick = () => openLightbox(i);
+      <div class="text">
+        <div class="meta"><span class="tag">${p.cat}</span><span>${p.date}</span></div>
+        <h3>${p.title}</h3>
+        <p>${p.story}</p>
+      </div>
+      <div class="pic">
+        <img src="${p.src}" alt="${p.title}" loading="lazy">
+        <span class="zoom">⤢</span>
+      </div>`;
+    a.querySelector(".pic").onclick = () => openLightbox(visible, i);
     grid.appendChild(a);
   });
 }
@@ -189,17 +275,17 @@ const lbCounter = document.getElementById("lbCounter");
 let idx = 0;
 
 function show(i) {
-  idx = (i + visible.length) % visible.length;
-  const p = visible[idx];
+  idx = (i + currentList.length) % currentList.length;
+  const p = currentList[idx];
   lbImg.src = p.src;
   lbImg.alt = p.title;
   lbTitle.textContent = p.title;
-  lbDesc.textContent = p.desc || "";
+  lbDesc.textContent = p.story || "";
   lbTag.textContent = p.cat;
   lbDate.textContent = p.date || "";
-  lbCounter.textContent = `${idx + 1} / ${visible.length}`;
+  lbCounter.textContent = `${idx + 1} / ${currentList.length}`;
 }
-function openLightbox(i) { show(i); lb.classList.add("on"); document.body.style.overflow = "hidden"; }
+function openLightbox(list, i) { currentList = list; show(i); lb.classList.add("on"); document.body.style.overflow = "hidden"; }
 function closeLightbox() { lb.classList.remove("on"); document.body.style.overflow = ""; }
 
 document.getElementById("lbClose").onclick = closeLightbox;
