@@ -11,6 +11,10 @@
   header { background: linear-gradient(135deg, #0b6e4f, #14967f); color: #fff; padding: 44px 20px 36px; text-align: center; }
   header h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 1px; }
   header p { margin: 0; opacity: .9; font-size: 15px; }
+  .nav { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; }
+  .nav a { color: #fff; text-decoration: none; font-size: 14px; padding: 7px 18px; border-radius: 999px; background: rgba(255,255,255,.16); transition: background .2s; }
+  .nav a:hover { background: rgba(255,255,255,.3); }
+  .nav a.on { background: #fff; color: var(--main); font-weight: 600; }
   main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
   .card { background: var(--card); border-radius: 14px; padding: 20px 22px; box-shadow: 0 2px 10px rgba(0,0,0,.06); margin-bottom: 18px; }
   h2 { font-size: 18px; margin: 0 0 12px; color: var(--main); }
@@ -27,6 +31,7 @@
 </head>
 <body>
 <header>
+  <nav class="nav"><a class="on" href="index.html">首页</a><a href="album.html">📷 相册</a></nav>
   <h1>🏃 跑团打卡榜（演示页）</h1>
   <p>这台电脑已经连上 GitHub，这个页面就放在 GitHub Pages 上</p>
 </header>
